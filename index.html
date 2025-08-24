@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Khám Phá Hệ Thần Kinh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            line-height: 1;
+            color: #007EA7;
+        }
+        .animated-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animated-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #00A8E8, #007EA7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-[#F0F8FF]">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-16 animated-element">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-[#003459] mb-4">Khám Phá Hệ Thần Kinh</h1>
+            <p class="text-xl text-[#007EA7]">Một hành trình trực quan vào cấu trúc và chức năng của mạng lưới phức tạp nhất cơ thể.</p>
+        </header>
+
+        <main>
+            <section id="section-cells" class="mb-20">
+                <div class="text-center mb-12 animated-element">
+                    <h2 class="text-3xl font-bold text-[#003459] mb-4">I. Những Viên Gạch Nền Tảng: Tế Bào Thần Kinh</h2>
+                    <p class="max-w-3xl mx-auto text-center text-[#003459]">Hệ thần kinh được cấu tạo từ hai loại tế bào chính: Nơron, những sứ giả truyền tin, và Tế bào thần kinh đệm, những người hùng thầm lặng hỗ trợ và bảo vệ.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300 animated-element">
+                        <div class="w-16 h-16 bg-[#00A8E8] rounded-full flex items-center justify-center mb-4">
+                           <span class="text-4xl">🧠</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-[#00A8E8] mb-2">Nơron (Neuron)</h3>
+                        <p class="text-[#003459] flex-grow">Là đơn vị chức năng cơ bản, chuyên biệt hóa để tạo và dẫn truyền xung động thần kinh. Mỗi nơron gồm thân tế bào, các nhánh cành và một nhánh trục duy nhất.</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300 animated-element" style="transition-delay: 100ms;">
+                        <div class="w-16 h-16 bg-[#007EA7] rounded-full flex items-center justify-center mb-4">
+                           <span class="text-4xl">🛡️</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-[#007EA7] mb-2">Tế Bào Thần Kinh Đệm (Glia)</h3>
+                        <p class="text-[#003459] flex-grow">Số lượng đông đảo, thực hiện các chức năng sống còn: nâng đỡ, dinh dưỡng, tạo bao myelin, bảo vệ và dọn dẹp.</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 md:col-span-2 lg:col-span-1 animated-element" style="transition-delay: 200ms;">
+                        <h3 class="text-xl font-bold text-[#003459] mb-4 text-center">So Sánh Chức Năng Tế Bào Đệm</h3>
+                        <div class="chart-container h-[300px] md:h-[350px]">
+                            <canvas id="gliaFunctionChart"></canvas>
+                        </div>
+                        <p class="text-sm text-center mt-4 text-[#007EA7]">Vai trò tương đồng nhưng được thực hiện bởi các loại tế bào khác nhau ở TKTƯ và TKNV.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-communication" class="mb-20">
+                <div class="text-center mb-12 animated-element">
+                    <h2 class="text-3xl font-bold text-[#003459] mb-4">II. Xa Lộ Thông Tin: Dẫn Truyền Tín Hiệu</h2>
+                    <p class="max-w-3xl mx-auto text-center text-[#003459]">Thông tin được truyền dưới dạng xung điện (điện thế hoạt động) và được chuyển giao giữa các nơron tại các cấu trúc đặc biệt gọi là synap.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+                    <div class="bg-white rounded-xl shadow-lg p-6 md:col-span-3 animated-element">
+                        <h3 class="text-xl font-bold text-[#003459] mb-4 text-center">Tốc Độ Dẫn Truyền: Sức Mạnh Của Myelin</h3>
+                        <div class="chart-container">
+                            <canvas id="conductionSpeedChart"></canvas>
+                        </div>
+                        <p class="text-sm text-center mt-4 text-[#007EA7]">Bao myelin cho phép xung động "nhảy cóc", tăng tốc độ dẫn truyền lên hàng trăm lần.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 md:col-span-2 animated-element" style="transition-delay: 100ms;">
+                        <h3 class="text-xl font-bold text-[#003459] mb-4 text-center">Quy Trình Tại Synap</h3>
+                        <div class="relative pl-8 space-y-6 border-l-2 border-dashed border-[#00A8E8]">
+                            <div class="relative">
+                                <div class="absolute -left-[42px] top-1/2 -translate-y-1/2 w-5 h-5 bg-[#00A8E8] rounded-full"></div>
+                                <p class="font-semibold text-[#003459]">1. Xung động đến cúc tận cùng, mở kênh Ca²⁺.</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[42px] top-1/2 -translate-y-1/2 w-5 h-5 bg-[#00A8E8] rounded-full"></div>
+                                <p class="font-semibold text-[#003459]">2. Ca²⁺ tràn vào, túi synap hòa màng.</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[42px] top-1/2 -translate-y-1/2 w-5 h-5 bg-[#00A8E8] rounded-full"></div>
+                                <p class="font-semibold text-[#003459]">3. Giải phóng chất dẫn truyền thần kinh vào khe synap.</p>
+                            </div>
+                             <div class="relative">
+                                <div class="absolute -left-[42px] top-1/2 -translate-y-1/2 w-5 h-5 bg-[#00A8E8] rounded-full"></div>
+                                <p class="font-semibold text-[#003459]">4. Chất dẫn truyền gắn vào thụ thể màng sau, tạo đáp ứng.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-injury" class="mb-20">
+                 <div class="text-center mb-12 animated-element">
+                    <h2 class="text-3xl font-bold text-[#003459] mb-4">III. Tổn Thương & Phục Hồi: Hai Số Phận</h2>
+                    <p class="max-w-3xl mx-auto text-center text-[#003459]">Khả năng tái sinh sau tổn thương là một trong những khác biệt lớn nhất giữa hệ thần kinh ngoại vi và trung ương.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500 animated-element">
+                        <h3 class="text-xl font-bold text-green-600 mb-4 text-center">Tái Sinh Ở Thần Kinh Ngoại Vi (TKNV) - Môi trường thuận lợi</h3>
+                        <ol class="list-decimal list-inside space-y-2 text-[#003459]">
+                            <li><span class="font-semibold">Thoái hóa Waller:</span> Đoạn xa bị thoái hóa.</li>
+                            <li><span class="font-semibold">Dọn dẹp:</span> Tế bào Schwann và đại thực bào dọn mảnh vỡ.</li>
+                            <li><span class="font-semibold">Tạo đường dẫn:</span> Tế bào Schwann tăng sinh tạo dải Büngner.</li>
+                            <li><span class="font-semibold">Mọc chồi:</span> Đầu gần sợi trục mọc chồi mới (2-4 mm/ngày).</li>
+                            <li><span class="font-semibold">Tái kết nối:</span> Chồi đi theo dải Büngner đến cơ quan đích.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-red-500 animated-element" style="transition-delay: 100ms;">
+                        <h3 class="text-xl font-bold text-red-600 mb-4 text-center">Thất Bại Tái Sinh Ở Thần Kinh Trung Ương (TKTƯ) - Môi trường ức chế</h3>
+                        <div class="chart-container">
+                            <canvas id="regenerationChart"></canvas>
+                        </div>
+                        <p class="text-sm text-center mt-4 text-[#007EA7]">Sẹo tế bào đệm và các chất ức chế từ tế bào đệm ngăn chặn sự mọc lại của sợi trục.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-organization" class="mb-16">
+                 <div class="text-center mb-12 animated-element">
+                    <h2 class="text-3xl font-bold text-[#003459] mb-4">IV. Sơ Đồ Tổ Chức Hệ Thống</h2>
+                    <p class="max-w-3xl mx-auto text-center text-[#003459]">Hệ thần kinh được phân chia thành các hệ thống con dựa trên vị trí giải phẫu và chức năng.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 animated-element">
+                    <div class="relative">
+                        <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-[#00A8E8] bg-opacity-30 rounded-full"></div>
+                        
+                        <div class="relative mb-8">
+                            <div class="mx-auto w-3/4 md:w-1/2 bg-[#003459] text-white p-4 rounded-xl shadow-md text-center">
+                                <h3 class="text-xl font-bold">HỆ THẦN KINH</h3>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center gap-8 text-center">
+                            <div class="w-1/2">
+                                <div class="bg-white border-2 border-[#00A8E8] p-4 rounded-xl shadow-md">
+                                    <h3 class="text-lg font-bold text-[#003459]">Trung Ương (TKTƯ)</h3>
+                                    <p class="text-sm text-[#007EA7]">Não & Tủy sống</p>
+                                </div>
+                            </div>
+                            <div class="w-1/2">
+                                <div class="bg-white border-2 border-[#00A8E8] p-4 rounded-xl shadow-md">
+                                    <h3 class="text-lg font-bold text-[#003459]">Ngoại Vi (TKNV)</h3>
+                                    <p class="text-sm text-[#007EA7]">Dây TK & Hạch</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute left-1/2 -translate-x-1/2 h-8 w-px bg-[#00A8E8]"></div>
+                        <div class="absolute left-1/4 top-[100px] h-px w-1/4 bg-[#00A8E8]"></div>
+                        <div class="absolute right-1/4 top-[100px] h-px w-1/4 bg-[#00A8E8]"></div>
+                        <div class="absolute left-1/4 top-[100px] h-8 w-px bg-[#00A8E8]"></div>
+                        <div class="absolute right-1/4 top-[100px] h-8 w-px bg-[#00A8E8]"></div>
+                        
+                        <div class="mt-20 flex justify-center gap-8 text-center">
+                             <div class="w-1/2">
+                                <div class="bg-white border-2 border-dashed border-[#007EA7] p-4 rounded-xl shadow-md">
+                                    <h4 class="text-lg font-semibold text-[#003459]">Thân Thể</h4>
+                                    <p class="text-sm text-[#007EA7]">Vận động có ý thức</p>
+                                </div>
+                            </div>
+                            <div class="w-1/2">
+                                <div class="bg-white border-2 border-dashed border-[#007EA7] p-4 rounded-xl shadow-md">
+                                    <h4 class="text-lg font-semibold text-[#003459]">Tự Chủ</h4>
+                                    <p class="text-sm text-[#007EA7]">Vận động không ý thức</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-[#00A8E8]">
+            <p class="text-lg font-bold text-[#003459] mb-2">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const energeticPlayfulPalette = {
+                primary: '#00A8E8', 
+                secondary: '#007EA7',
+                text: '#003459',
+                accent: '#00171F',
+                background: '#F0F8FF'
+            };
+
+            function wrapLabels(label) {
+                const maxLength = 16;
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).length > maxLength) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = currentLine ? currentLine + ' ' + word : word;
+                    }
+                });
+                lines.push(currentLine);
+                return lines;
+            }
+
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            new Chart(document.getElementById('gliaFunctionChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Tạo Myelin', 'Hỗ trợ/BBB', 'Miễn dịch'],
+                    datasets: [{
+                        label: 'TKTƯ',
+                        data: [8, 10, 7],
+                        backgroundColor: energeticPlayfulPalette.primary,
+                        borderRadius: 4,
+                    }, {
+                        label: 'TKNV',
+                        data: [8, 6, 0],
+                        backgroundColor: energeticPlayfulPalette.secondary,
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    ...tooltipTitleCallback,
+                    scales: {
+                        y: { beginAtZero: true, ticks: { color: energeticPlayfulPalette.text } },
+                        x: { ticks: { color: energeticPlayfulPalette.text } }
+                    },
+                    plugins: { ...tooltipTitleCallback.plugins, legend: { labels: { color: energeticPlayfulPalette.text } } }
+                }
+            });
+
+            new Chart(document.getElementById('conductionSpeedChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: [ wrapLabels('Sợi Aα (lớn, myelin)'), wrapLabels('Sợi Aδ (nhỏ, myelin)'), wrapLabels('Sợi C (không myelin)') ],
+                    datasets: [{
+                        label: 'Tốc độ (m/s)',
+                        data: [100, 20, 1],
+                        backgroundColor: [ energeticPlayfulPalette.primary, energeticPlayfulPalette.secondary, energeticPlayfulPalette.accent ],
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    ...tooltipTitleCallback,
+                    scales: {
+                        x: { beginAtZero: true, ticks: { color: energeticPlayfulPalette.text } },
+                        y: { ticks: { color: energeticPlayfulPalette.text } }
+                    },
+                    plugins: { ...tooltipTitleCallback.plugins, legend: { display: false } }
+                }
+            });
+
+            new Chart(document.getElementById('regenerationChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Sẹo Tế Bào Đệm', 'Chất Ức Chế', 'Thiếu Yếu Tố Tăng Trưởng'],
+                    datasets: [{
+                        label: 'Lý do thất bại tái sinh ở TKTƯ',
+                        data: [50, 30, 20],
+                        backgroundColor: [ '#d9534f', '#f0ad4e', '#5bc0de' ],
+                        borderColor: energeticPlayfulPalette.background,
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    ...tooltipTitleCallback,
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: { position: 'bottom', labels: { color: energeticPlayfulPalette.text, boxWidth: 15, padding: 20 } },
+                    }
+                }
+            });
+
+            const animatedElements = document.querySelectorAll('.animated-element');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
